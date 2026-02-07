@@ -1,0 +1,440 @@
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/docker$ ./DockerRun.sh --version 0.99.2 --prefix minimal --flow-config "/home/ubuntu/src/james/nifi-minifi-cpp/flows/bi_s2s_config.yml"
+Running MiNiFi C++:
+  Image:    apacheminificpp:minimal-0.99.2
+  Name:     minifi-cpp-minimal-0.99.2
+  Network:  fleet-net
+  Tag from build params: prefix='minimal' distro='' version='0.99.2' build=''
+  Volumes:
+    flow config (ro)     -> /home/ubuntu/src/james/nifi-minifi-cpp/flows/bi_s2s_config.yml
+    data                -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data
+    logs                -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/logs
+    flowfile_repository -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/flowfile_repository
+    content_repository  -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/content_repository
+    provenance_repo     -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/provenance_repository
+  Ports:    none (MiNiFi has no UI by default)
+93b572e107c397e9501a64316c95f5258618e15c31d29398680e089bc28a0db1
+MiNiFi C++ started. Config directory mounted at: /home/ubuntu/src/james/nifi-minifi-cpp/conf
+Hint: Set Remote Processing Group target to nifi-2.6.0:10000 for RAW S2S in config.yml
+
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/docker$ docker logs minifi-cpp-minimal-0.99.2
+[2026-01-26 08:09:00.389] [main] [info] Found MINIFI_HOME=/opt/minifi/nifi-minifi-cpp-0.99.2 in environment
+[2026-01-26 08:09:00.390] [main] [info] MiNiFi Locations=
+Working dir:             /opt/minifi/nifi-minifi-cpp-0.99.2
+Lock path:               /opt/minifi/nifi-minifi-cpp-0.99.2/LOCK
+Log properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties
+UID properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties
+Properties path:         /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties
+Logs dir:                /opt/minifi/nifi-minifi-cpp-0.99.2/logs
+Fips binary path:        /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+Fips conf path:          /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+[2026-01-26 08:09:00.391] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for Logger properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties)
+[2026-01-26 08:09:00.393] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for UID properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties)
+[2026-01-26 08:09:00.394] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.394] [main] [info] No encryption key found, will not decrypt sensitive properties in the configuration
+[2026-01-26 08:09:00.394] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for MiNiFi configuration from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties)
+[2026-01-26 08:09:00.395] [main] [info] FIPS mode is disabled. FIPS configs and modules will NOT be loaded.
+[2026-01-26 08:09:00.491] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.491] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.flowfile.repository.encryption.key'
+[2026-01-26 08:09:00.491] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Using plaintext FlowFileRepository
+[2026-01-26 08:09:00.491] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-26 08:09:00.491] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository', using as is
+[2026-01-26 08:09:00.491] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-26 08:09:00.525] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.526] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.database.content.repository.encryption.key'
+[2026-01-26 08:09:00.526] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [info] Using plaintext DatabaseContentRepository
+[2026-01-26 08:09:00.526] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-26 08:09:00.526] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository', using as is
+[2026-01-26 08:09:00.526] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-26 08:09:00.566] [main] [info] setting default dir to /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository
+[2026-01-26 08:09:00.566] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.568] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.568] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] Generating encryption key for 'nifi.bootstrap.sensitive.properties.key'
+[2026-01-26 08:09:00.568] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.568] [org::apache::nifi::minifi::Properties] [info] Persisted /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf
+[2026-01-26 08:09:00.569] [main] [info] Loading FlowController
+[2026-01-26 08:09:00.569] [org::apache::nifi::minifi::FlowController] [info] Instantiating new flow
+[2026-01-26 08:09:00.574] [org::apache::nifi::minifi::core::yaml::YamlFlowSerializer] [warning] Invalid processor ID found in the flow definition:
+[2026-01-26 08:09:00.574] [org::apache::nifi::minifi::core::yaml::YamlFlowSerializer] [warning] Invalid processor ID found in the flow definition:
+[2026-01-26 08:09:00.575] [org::apache::nifi::minifi::core::FlowConfiguration] [error] Failed to update the flow configuration file /opt/minifi/nifi-minifi-cpp-0.99.2/conf/config.yml
+[2026-01-26 08:09:00.575] [org::apache::nifi::minifi::FlowController] [info] Loaded root processor Group
+[2026-01-26 08:09:00.575] [org::apache::nifi::minifi::FlowController] [info] Initializing timers
+[2026-01-26 08:09:00.575] [org::apache::nifi::minifi::utils::ThreadPool] [info] Could not find a ThreadPoolManager service
+[2026-01-26 08:09:00.577] [org::apache::nifi::minifi::FlowController] [info] Loaded controller service provider
+[2026-01-26 08:09:00.577] [org::apache::nifi::minifi::FlowController] [info] Reset content repository
+[2026-01-26 08:09:00.577] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Reading existing flow files from database
+[2026-01-26 08:09:00.578] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-0
+[2026-01-26 08:09:00.578] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-1
+[2026-01-26 08:09:00.578] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-2
+[2026-01-26 08:09:00.578] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-3
+[2026-01-26 08:09:00.579] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-4
+[2026-01-26 08:09:00.579] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-5
+[2026-01-26 08:09:00.579] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-6
+[2026-01-26 08:09:00.579] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-7
+[2026-01-26 08:09:00.580] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-8
+[2026-01-26 08:09:00.580] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-9
+[2026-01-26 08:09:00.580] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-10
+[2026-01-26 08:09:00.580] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-11
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-12
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-13
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-14
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-15
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-16
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-17
+[2026-01-26 08:09:00.581] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-18
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-19
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-20
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-21
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-22
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-23
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-24
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-25
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-26
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-27
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-28
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-29
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-30
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-31
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-32
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-33
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-34
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-35
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-36
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-37
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-38
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-39
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-40
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-41
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-42
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-43
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-44
+[2026-01-26 08:09:00.582] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-45
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-46
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-47
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-48
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-49
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-50
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-51
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-52
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-53
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-54
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-55
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-56
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-57
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-58
+[2026-01-26 08:09:00.584] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [warning] Could not find connection for 075bb306-fa79-11f0-ac76-3ae598fac0c8, path /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-59
+[2026-01-26 08:09:00.586] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-0
+[2026-01-26 08:09:00.586] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-1
+[2026-01-26 08:09:00.586] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-10
+[2026-01-26 08:09:00.586] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-11
+[2026-01-26 08:09:00.586] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-12
+[2026-01-26 08:09:00.586] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-13
+[2026-01-26 08:09:00.587] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-14
+[2026-01-26 08:09:00.587] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-15
+[2026-01-26 08:09:00.587] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-16
+[2026-01-26 08:09:00.587] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-17
+[2026-01-26 08:09:00.587] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-18
+[2026-01-26 08:09:00.587] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-19
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-2
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-20
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-21
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-22
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-23
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-24
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-25
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-26
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-27
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-28
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-29
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-3
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-30
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-31
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-32
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-33
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-34
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-35
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-36
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-37
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-38
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-39
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-4
+[2026-01-26 08:09:00.588] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-40
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-41
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-42
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-43
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-44
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-45
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-46
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-47
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-48
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-49
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-5
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-50
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-51
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-52
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-53
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-54
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-55
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-56
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-57
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-58
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-59
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-6
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-7
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-8
+[2026-01-26 08:09:00.589] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [error] Deleting orphan resource /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository/0752a964-fa79-11f0-ac64-3ae598fac0c8-9
+[2026-01-26 08:09:00.590] [org::apache::nifi::minifi::FlowController] [info] Loaded flow repository
+[2026-01-26 08:09:00.590] [org::apache::nifi::minifi::FlowController] [info] Starting Flow Controller
+[2026-01-26 08:09:00.590] [org::apache::nifi::minifi::core::controller::StandardControllerServiceProvider] [info] Enabling 0 controller services
+[2026-01-26 08:09:00.590] [org::apache::nifi::minifi::controllers::RocksDbStateStorage] [info] Always Persist property: false
+[2026-01-26 08:09:00.590] [org::apache::nifi::minifi::controllers::RocksDbStateStorage] [info] Auto Persistence Interval property: 60000ms
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.state.storage.local.encryption.key'
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.state.management.provider.local.encryption.key'
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::controllers::RocksDbStateStorage] [info] Using plaintext RocksDbStateStorage
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle 'corecomponentstate'
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected 'corecomponentstate', using as is
+[2026-01-26 08:09:00.591] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database 'corecomponentstate'
+[2026-01-26 08:09:00.619] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:00.713] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:00.713] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] No peers selected during scheduling (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:00.717] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:00.718] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] No peers selected during scheduling (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:00.719] [org::apache::nifi::minifi::FlowController] [info] Started Flow Controller
+[2026-01-26 08:09:00.719] [main] [info] MiNiFi started
+[2026-01-26 08:09:00.727] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:00.727] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:00.739] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:00.739] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:01.619] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:02.619] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:03.619] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:04.619] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:05.620] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:06.621] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:07.620] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:08.621] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:09.621] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:10.622] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:10.733] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:10.733] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:10.746] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:10.746] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:11.622] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:12.622] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:13.623] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:14.623] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:15.624] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:16.624] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:17.625] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:18.625] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:19.627] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:20.627] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:20.741] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:20.741] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:20.752] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:20.752] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:21.629] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:22.630] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:23.660] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:24.660] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:25.662] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:26.661] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:27.661] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:28.661] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:29.662] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:30.663] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:30.777] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:30.777] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:30.785] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:30.785] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:31.664] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:32.666] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:33.666] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:34.666] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:35.667] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:36.667] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:37.668] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:38.668] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:39.669] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:40.670] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:40.783] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:40.783] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:40.794] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:40.794] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:41.671] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:42.672] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:43.672] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:44.673] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:45.673] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:46.673] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:47.673] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:48.674] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:49.674] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:50.675] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:50.790] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:50.790] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:09:50.800] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:50.800] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:09:51.676] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:52.676] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:53.745] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:54.745] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:55.746] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:56.746] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:57.747] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:58.747] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:09:59.747] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:00.748] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:00.867] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:00.867] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:00.875] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:00.875] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:01.748] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:02.749] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:03.749] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:04.750] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:05.750] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:06.750] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:07.751] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:08.751] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:09.752] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:10.752] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:10.871] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:10.871] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:10.881] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:10.881] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:11.752] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:12.753] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:13.753] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:14.754] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:15.754] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:16.755] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:17.756] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:18.756] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:19.757] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:20.757] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:20.878] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:20.878] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:20.888] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:20.888] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:21.758] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:22.759] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:23.848] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:24.849] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:25.849] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:26.850] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:27.850] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:28.850] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:29.850] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:30.851] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:30.972] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:30.972] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:30.982] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:30.982] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:31.851] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:32.851] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:33.852] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:34.852] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:35.852] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:36.853] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:37.853] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:38.854] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:39.854] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:40.854] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:40.979] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:40.979] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:40.988] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:40.989] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:41.855] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:42.856] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:43.856] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:44.857] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:45.857] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:46.858] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:47.859] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:48.859] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:49.860] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:50.861] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:50.987] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:50.987] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:10:50.996] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:50.997] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:10:51.861] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:52.861] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:53.894] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:54.894] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:55.895] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:56.895] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:57.896] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:58.896] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:10:59.896] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:00.897] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:01.025] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:11:01.026] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:11:01.033] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:11:01.033] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:11:01.897] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:02.897] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:03.899] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:04.899] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:05.900] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:06.900] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:07.900] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:08.901] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:09.902] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:10.902] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:11.030] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:11:11.030] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:11:11.041] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:11:11.042] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:11:11.903] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:12.904] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:13.904] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:14.905] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:15.905] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:16.906] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:17.906] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:18.907] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:19.907] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:20.908] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:21.036] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:11:21.037] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7de5eed-019b-1000-e99d-52d2e1357c49)
+[2026-01-26 08:11:21.047] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 500
+ (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:11:21.048] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f7def76a-019b-1000-1492-66d2a0a7db20)
+[2026-01-26 08:11:21.909] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:22.909] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:23.887] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)
+[2026-01-26 08:11:24.887] [org::apache::nifi::minifi::processors::GetFile] [info] GetFile process /opt/minifi/minifi-current/data/input/traffic_congest/TrafficIndex_19Jun2022-26Jun2022.csv (456f7226-fa8e-11f0-b928-5ebf0bd94e43)

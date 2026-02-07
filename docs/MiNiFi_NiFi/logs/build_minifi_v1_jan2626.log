@@ -1,0 +1,126 @@
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/build$ cmake -DDOCKER_BUILD_ONLY=ON ..
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+--   MiNiFi Option: AWS_ENABLE_UNITY_BUILD: ON
+--   MiNiFi Option: BUILD_ROCKSDB: ON
+--   MiNiFi Option: BUILD_SHARED_LIBS: OFF
+--   MiNiFi Option: CI_BUILD: OFF
+--   MiNiFi Option: CUSTOM_MALLOC: OFF
+--   MiNiFi Option: DOCKER_BUILD_ONLY: ON
+--   MiNiFi Option: DOCKER_CREATE_RPM: ON
+--   MiNiFi Option: DOCKER_PUSH: OFF
+--   MiNiFi Option: DOCKER_RUN_ONLY: OFF
+--   MiNiFi Option: DOCKER_SKIP_TESTS: ON
+--   MiNiFi Option: ENABLE_ALL: OFF
+--   MiNiFi Option: ENABLE_AWS: ON
+--   MiNiFi Option: ENABLE_AZURE: ON
+--   MiNiFi Option: ENABLE_BUSTACHE: OFF
+--   MiNiFi Option: ENABLE_BZIP2: ON
+--   MiNiFi Option: ENABLE_CIVET: ON
+--   MiNiFi Option: ENABLE_CONTROLLER: ON
+--   MiNiFi Option: ENABLE_COUCHBASE: ON
+--   MiNiFi Option: ENABLE_ELASTICSEARCH: ON
+--   MiNiFi Option: ENABLE_ENCRYPT_CONFIG: ON
+--   MiNiFi Option: ENABLE_EXECUTE_PROCESS: OFF
+--   MiNiFi Option: ENABLE_GCP: ON
+--   MiNiFi Option: ENABLE_GRAFANA_LOKI: ON
+--   MiNiFi Option: ENABLE_GRPC_FOR_LOKI: ON
+--   MiNiFi Option: ENABLE_KAFKA: ON
+--   MiNiFi Option: ENABLE_KUBERNETES: ON
+--   MiNiFi Option: ENABLE_LIBARCHIVE: ON
+--   MiNiFi Option: ENABLE_LLAMACPP: ON
+--   MiNiFi Option: ENABLE_LUA_SCRIPTING: ON
+--   MiNiFi Option: ENABLE_LZMA: ON
+--   MiNiFi Option: ENABLE_MQTT: ON
+--   MiNiFi Option: ENABLE_OPC: ON
+--   MiNiFi Option: ENABLE_OPENCV: OFF
+--   MiNiFi Option: ENABLE_OPS: ON
+--   MiNiFi Option: ENABLE_PROCFS: ON
+--   MiNiFi Option: ENABLE_PROMETHEUS: ON
+--   MiNiFi Option: ENABLE_PYTHON_SCRIPTING: ON
+--   MiNiFi Option: ENABLE_ROCKSDB: ON
+--   MiNiFi Option: ENABLE_SFTP: OFF
+--   MiNiFi Option: ENABLE_SPLUNK: ON
+--   MiNiFi Option: ENABLE_SQL: ON
+--   MiNiFi Option: ENABLE_SYSTEMD: ON
+--   MiNiFi Option: ENABLE_TEST_PROCESSORS: OFF
+--   MiNiFi Option: FORCE_COLORED_OUTPUT: ON
+--   MiNiFi Option: LIBC_STATIC: OFF
+--   MiNiFi Option: MINIFI_ADVANCED_ASAN_BUILD: OFF
+--   MiNiFi Option: MINIFI_ADVANCED_CODE_COVERAGE: OFF
+--   MiNiFi Option: MINIFI_ADVANCED_LINK_TIME_OPTIMIZATION: OFF
+--   MiNiFi Option: MINIFI_BZIP2_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_CATCH2_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_CIVETWEB_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_FAIL_ON_WARNINGS: OFF
+--   MiNiFi Option: MINIFI_FMT_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_LIBCURL_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_LIBXML2_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_OPENSSL_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_PACKAGING_TYPE: TGZ
+--   MiNiFi Option: MINIFI_PERFORMANCE_TESTS: OFF
+--   MiNiFi Option: MINIFI_ROCKSDB_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_SPDLOG_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_USE_REAL_ODBC_TEST_DRIVER: OFF
+--   MiNiFi Option: MINIFI_ZLIB_SOURCE: BUILD
+--   MiNiFi Option: MINIFI_ZSTD_SOURCE: BUILD
+--   MiNiFi Option: PORTABLE: ON
+--   MiNiFi Option: SKIP_TESTS: OFF
+--   MiNiFi Option: STATIC_BUILD:
+--   MiNiFi Option: USE_SHARED_LIBS: ON
+-- Configuring done (1.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ubuntu/src/james/nifi-minifi-cpp/build
+
+
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/build$ make docker-minimal
+NiFi-MiNiFi-CPP Version: 1.0.0
+docker buildx build --build-arg MINIFI_OPTIONS=-DENABLE_OPC=OFF -DENABLE_SYSTEMD=OFF -DENABLE_CIVET=OFF -DENABLE_SQL=OFF -DENABLE_MQTT=OFF -DENABLE_KAFKA=OFF -DENABLE_LUA_SCRIPTING=OFF -DENABLE_PYTHON_SCRIPTING=OFF -DENABLE_AWS=OFF -DENABLE_AZURE=OFF -DENABLE_ENCRYPT_CONFIG=OFF -DENABLE_SPLUNK=OFF -DENABLE_ELASTICSEARCH=OFF -DENABLE_GCP=OFF -DENABLE_KUBERNETES=OFF -DENABLE_PROMETHEUS=OFF -DENABLE_GRPC_FOR_LOKI=OFF -DENABLE_PROCFS=OFF -DENABLE_OPENCV=OFF -DENABLE_BUSTACHE=OFF -DENABLE_SFTP=OFF -DENABLE_COUCHBASE=OFF -DENABLE_TEST_PROCESSORS=OFF -DENABLE_ROCKSDB=ON -DENABLE_LIBARCHIVE=ON -DENABLE_LZMA=ON -DENABLE_BZIP2=ON -DCI_BUILD=OFF --build-arg UID=1000 --build-arg GID=1000 --build-arg MINIFI_VERSION=1.0.0 --build-arg DUMP_LOCATION= --build-arg DISTRO_NAME= --build-arg DOCKER_SKIP_TESTS=ON --build-arg DOCKER_CREATE_RPM=ON --build-arg CMAKE_BUILD_TYPE=Release -f Dockerfile --load -t apacheminificpp:minimal-1.0.0 ..
+[+] Building 737.6s (17/17) FINISHED                                                                                                       docker:default
+ => [internal] load build definition from Dockerfile                                                                                                 0.0s
+ => => transferring dockerfile: 3.59kB                                                                                                               0.0s
+ => [internal] load metadata for docker.io/library/alpine:3.19.1                                                                                     1.6s
+ => [internal] load .dockerignore                                                                                                                    0.0s
+ => => transferring context: 1.52kB                                                                                                                  0.0s
+ => [build 1/7] FROM docker.io/library/alpine:3.19.1@sha256:c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b                         0.0s
+ => => resolve docker.io/library/alpine:3.19.1@sha256:c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b                               0.0s
+ => [internal] load build context                                                                                                                    0.4s
+ => => transferring context: 15.85MB                                                                                                                 0.3s
+ => [build 2/7] RUN apk --no-cache add gcc   g++   make   bash   bison   flex   flex-dev   linux-headers   autoconf   automake   libtool   curl-de  13.3s
+ => [release 2/6] RUN echo 'http://dl-cdn.alpinelinux.org/alpine/edge/testing' >> /etc/apk/repositories                                              0.6s
+ => [release 3/6] RUN addgroup -g 1000 minificpp && adduser -u 1000 -D -G minificpp -g "" minificpp &&     install -d -o minificpp -g minificpp /op  3.3s
+ => [build 3/7] RUN addgroup -g 1000 minificpp && adduser -u 1000 -D -G minificpp -g "" minificpp &&     install -d -o minificpp -g minificpp /opt/  0.3s
+ => [build 4/7] COPY --chown=minificpp:minificpp . /opt/minifi                                                                                       0.3s
+ => [build 5/7] RUN mkdir /opt/minifi/build                                                                                                          0.3s
+ => [build 6/7] WORKDIR /opt/minifi/build                                                                                                            0.0s
+ => [build 7/7] RUN export PATH=/usr/lib64/ccache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin &&     export CCACHE_DIR=/opt/  717.0s
+ => [release 4/6] COPY --from=build --chown=minificpp:minificpp /opt/minifi/nifi-minifi-cpp-1.0.0 /opt/minifi/minifi-current                         0.3s
+ => [release 5/6] COPY --from=build --chown=minificpp:minificpp /opt/minifi/docker/conf/minifi-log.properties /opt/minifi/minifi-current/conf/minif  0.1s
+ => [release 6/6] WORKDIR /opt/minifi/minifi-current                                                                                                 0.1s
+ => exporting to image                                                                                                                               3.2s
+ => => exporting layers                                                                                                                              2.5s
+ => => exporting manifest sha256:263bd545f1a91873bb25cc217747004f217bd7bf3755fa9828d6387244b00673                                                    0.0s
+ => => exporting config sha256:6e568cfe7fbbbad2022f8e99abeac84547ba390dd6c07dd97842a27be4ef07d2                                                      0.0s
+ => => exporting attestation manifest sha256:0679128dc2d88efccc0f4c7ab6184df6b80ae26953bd84ff5303db91e5c16395                                        0.1s
+ => => exporting manifest list sha256:3a79a8934b78d1e91f2c688ec14833b35fbad0f0e98f1acc8689122cc04d42cd                                               0.0s
+ => => naming to docker.io/library/apacheminificpp:minimal-1.0.0                                                                                     0.0s
+ => => unpacking to docker.io/library/apacheminificpp:minimal-1.0.0                                                                                  0.5s
+Built target docker-minimal
+
+
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/build$ docker images
+REPOSITORY             TAG              IMAGE ID       CREATED              SIZE
+apacheminificpp        minimal-1.0.0    3a79a8934b78   About a minute ago   112MB
+apache/nifi-registry   2.6.0            9b58733b25b6   6 hours ago          752MB
+apache/nifi            2.6.0            5fdbcec16845   15 hours ago         2.23GB
+apacheminificpp        minimal-0.99.2   9f93ce98d5c8   3 days ago           113MB

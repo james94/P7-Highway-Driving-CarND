@@ -1,0 +1,49 @@
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/docker$ docker logs minifi-cpp-minimal-0.99.2
+[2026-01-25 09:32:52.699] [main] [info] Found MINIFI_HOME=/opt/minifi/nifi-minifi-cpp-0.99.2 in environment
+[2026-01-25 09:32:52.700] [main] [info] MiNiFi Locations=
+Working dir:             /opt/minifi/nifi-minifi-cpp-0.99.2
+Lock path:               /opt/minifi/nifi-minifi-cpp-0.99.2/LOCK
+Log properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties
+UID properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties
+Properties path:         /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties
+Logs dir:                /opt/minifi/nifi-minifi-cpp-0.99.2/logs
+Fips binary path:        /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+Fips conf path:          /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+[2026-01-25 09:32:52.700] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for Logger properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties)
+[2026-01-25 09:32:52.701] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for UID properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties)
+[2026-01-25 09:32:52.702] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 09:32:52.702] [main] [info] No encryption key found, will not decrypt sensitive properties in the configuration
+[2026-01-25 09:32:52.702] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for MiNiFi configuration from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties)
+[2026-01-25 09:32:52.703] [main] [info] FIPS mode is disabled. FIPS configs and modules will NOT be loaded.
+[2026-01-25 09:32:52.735] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 09:32:52.735] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.flowfile.repository.encryption.key'
+[2026-01-25 09:32:52.735] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Using plaintext FlowFileRepository
+[2026-01-25 09:32:52.735] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-25 09:32:52.735] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository', using as is
+[2026-01-25 09:32:52.735] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-25 09:32:52.750] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 09:32:52.750] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.database.content.repository.encryption.key'
+[2026-01-25 09:32:52.750] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [info] Using plaintext DatabaseContentRepository
+[2026-01-25 09:32:52.750] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-25 09:32:52.750] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository', using as is
+[2026-01-25 09:32:52.750] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-25 09:32:52.764] [main] [info] setting default dir to /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository
+[2026-01-25 09:32:52.765] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 09:32:52.765] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 09:32:52.765] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] Generating encryption key for 'nifi.bootstrap.sensitive.properties.key'
+[2026-01-25 09:32:52.765] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 09:32:52.765] [org::apache::nifi::minifi::Properties] [info] Persisted /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf
+[2026-01-25 09:32:52.765] [main] [info] Loading FlowController
+[2026-01-25 09:32:52.765] [org::apache::nifi::minifi::FlowController] [info] Instantiating new flow
+[2026-01-25 09:32:52.766] [org::apache::nifi::minifi::core::FlowConfiguration] [info] Successfully updated the flow configuration file /opt/minifi/nifi-minifi-cpp-0.99.2/conf/config.yml
+[2026-01-25 09:32:52.766] [org::apache::nifi::minifi::FlowController] [info] Loaded root processor Group
+[2026-01-25 09:32:52.766] [org::apache::nifi::minifi::FlowController] [info] Initializing timers
+[2026-01-25 09:32:52.766] [org::apache::nifi::minifi::utils::ThreadPool] [info] Could not find a ThreadPoolManager service
+[2026-01-25 09:32:52.767] [org::apache::nifi::minifi::FlowController] [info] Loaded controller service provider
+[2026-01-25 09:32:52.767] [org::apache::nifi::minifi::FlowController] [info] Reset content repository
+[2026-01-25 09:32:52.767] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Reading existing flow files from database
+[2026-01-25 09:32:52.767] [org::apache::nifi::minifi::FlowController] [info] Loaded flow repository
+[2026-01-25 09:32:52.767] [org::apache::nifi::minifi::FlowController] [info] Starting Flow Controller
+[2026-01-25 09:32:52.767] [org::apache::nifi::minifi::core::controller::StandardControllerServiceProvider] [info] Enabling 0 controller services
+[2026-01-25 09:32:52.768] [org::apache::nifi::minifi::FlowController] [info] Started Flow Controller
+[2026-01-25 09:32:52.768] [main] [info] MiNiFi started

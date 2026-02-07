@@ -1,0 +1,109 @@
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp$ docker run \
+-v /mnt/c/src/james/P7-Highway-Driving-CarND/conf/minifi_cpp/bi_s2s_config.yml:/opt/minifi/minifi-current/conf/config.yml \
+apacheminificpp:minimal-0.99.2
+[2026-01-24 17:32:38.602] [main] [info] Found MINIFI_HOME=/opt/minifi/nifi-minifi-cpp-0.99.2 in environment
+[2026-01-24 17:32:38.603] [main] [info] MiNiFi Locations=
+Working dir:             /opt/minifi/nifi-minifi-cpp-0.99.2
+Lock path:               /opt/minifi/nifi-minifi-cpp-0.99.2/LOCK
+Log properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties
+UID properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties
+Properties path:         /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties
+Logs dir:                /opt/minifi/nifi-minifi-cpp-0.99.2/logs
+Fips binary path:        /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+Fips conf path:          /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+[2026-01-24 17:32:38.605] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for Logger properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties)
+[2026-01-24 17:32:38.608] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for UID properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties)
+[2026-01-24 17:32:38.609] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.609] [main] [info] No encryption key found, will not decrypt sensitive properties in the configuration
+[2026-01-24 17:32:38.609] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for MiNiFi configuration from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties)
+[2026-01-24 17:32:38.609] [main] [info] FIPS mode is disabled. FIPS configs and modules will NOT be loaded.
+[2026-01-24 17:32:38.672] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.672] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.flowfile.repository.encryption.key'
+[2026-01-24 17:32:38.672] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Using plaintext FlowFileRepository
+[2026-01-24 17:32:38.672] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-24 17:32:38.672] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository', using as is
+[2026-01-24 17:32:38.672] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-24 17:32:38.695] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.695] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.database.content.repository.encryption.key'
+[2026-01-24 17:32:38.695] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [info] Using plaintext DatabaseContentRepository
+[2026-01-24 17:32:38.695] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-24 17:32:38.695] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository', using as is
+[2026-01-24 17:32:38.695] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-24 17:32:38.719] [main] [info] setting default dir to /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository
+[2026-01-24 17:32:38.719] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.720] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.720] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] Generating encryption key for 'nifi.bootstrap.sensitive.properties.key'
+[2026-01-24 17:32:38.720] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.720] [org::apache::nifi::minifi::Properties] [info] Persisted /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf
+[2026-01-24 17:32:38.721] [main] [info] Loading FlowController
+[2026-01-24 17:32:38.721] [org::apache::nifi::minifi::FlowController] [info] Instantiating new flow
+[2026-01-24 17:32:38.727] [org::apache::nifi::minifi::core::flow::AdaptiveConfiguration] [info] Using default value for optional field 'scheduling period'' in component named 'PutFile' [in '/Processors/1' section of configuration file]: 1 sec
+[2026-01-24 17:32:38.728] [org::apache::nifi::minifi::core::yaml::YamlFlowSerializer] [warning] Invalid processor ID found in the flow definition:
+[2026-01-24 17:32:38.728] [org::apache::nifi::minifi::core::yaml::YamlFlowSerializer] [warning] Invalid processor ID found in the flow definition:
+[2026-01-24 17:32:38.731] [org::apache::nifi::minifi::core::FlowConfiguration] [info] Successfully updated the flow configuration file /opt/minifi/nifi-minifi-cpp-0.99.2/conf/config.yml
+[2026-01-24 17:32:38.731] [org::apache::nifi::minifi::FlowController] [info] Loaded root processor Group
+[2026-01-24 17:32:38.731] [org::apache::nifi::minifi::FlowController] [info] Initializing timers
+[2026-01-24 17:32:38.731] [org::apache::nifi::minifi::utils::ThreadPool] [info] Could not find a ThreadPoolManager service
+[2026-01-24 17:32:38.732] [org::apache::nifi::minifi::FlowController] [info] Loaded controller service provider
+[2026-01-24 17:32:38.732] [org::apache::nifi::minifi::FlowController] [info] Reset content repository
+[2026-01-24 17:32:38.732] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Reading existing flow files from database
+[2026-01-24 17:32:38.732] [org::apache::nifi::minifi::FlowController] [info] Loaded flow repository
+[2026-01-24 17:32:38.732] [org::apache::nifi::minifi::FlowController] [info] Starting Flow Controller
+[2026-01-24 17:32:38.732] [org::apache::nifi::minifi::core::controller::StandardControllerServiceProvider] [info] Enabling 0 controller services
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::controllers::RocksDbStateStorage] [info] Always Persist property: false
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::controllers::RocksDbStateStorage] [info] Auto Persistence Interval property: 60000ms
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.state.storage.local.encryption.key'
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.state.management.provider.local.encryption.key'
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::controllers::RocksDbStateStorage] [info] Using plaintext RocksDbStateStorage
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle 'corecomponentstate'
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected 'corecomponentstate', using as is
+[2026-01-24 17:32:38.733] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database 'corecomponentstate'
+[2026-01-24 17:32:38.766] [org::apache::nifi::minifi::core::ProcessGroup] [error] Failed to start processor adccdff6-f94a-11f0-97d6-6606d234d5b3 (GetFile): Process Schedule Operation: Input Directory "/mnt/c/data/traffic_congest" is not a directory
+[2026-01-24 17:32:38.767] [org::apache::nifi::minifi::core::ProcessGroup] [info] Retrying failed processors in 30000ms
+[2026-01-24 17:32:38.778] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:32:38.778] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:32:38.778] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f2ec4c-019b-1000-9006-f80173779b79)
+[2026-01-24 17:32:38.778] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] No peers selected during scheduling (f0f2ec4c-019b-1000-9006-f80173779b79)
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] No peers selected during scheduling (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:38.779] [org::apache::nifi::minifi::FlowController] [info] Started Flow Controller
+[2026-01-24 17:32:38.779] [main] [info] MiNiFi started
+[2026-01-24 17:32:47.666] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:32:47.666] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:32:47.666] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:47.666] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:57.670] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:32:57.670] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:32:57.671] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:32:57.671] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:33:07.654] [org::apache::nifi::minifi::core::ProcessGroup] [error] Failed to start processor adccdff6-f94a-11f0-97d6-6606d234d5b3 (GetFile): Process Schedule Operation: Input Directory "/mnt/c/data/traffic_congest" is not a directory
+[2026-01-24 17:33:07.672] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:33:07.672] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:33:07.672] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:33:07.672] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:33:16.597] [org::apache::nifi::minifi::http::HTTPClient] [info] 0
+[2026-01-24 17:33:16.597] [org::apache::nifi::minifi::http::HTTPClient] [error] curl_easy_perform() failed Could not connect to server on http://localhost:8080/nifi-api/site-to-site, error code 7
+
+[2026-01-24 17:33:16.597] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [error] ProcessGroup::refreshRemoteSite2SiteInfo -- curl_easy_perform() failed , response code 0
+ (f0f378fd-019b-1000-c786-eec7860d1f13)
+[2026-01-24 17:33:16.597] [org::apache::nifi::minifi::RemoteProcessorGroupPort] [info] no protocol, yielding (f0f378fd-019b-1000-c786-eec7860d1f13)

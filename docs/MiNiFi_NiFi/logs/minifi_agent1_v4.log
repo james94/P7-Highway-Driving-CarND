@@ -1,0 +1,57 @@
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/docker$ ./DockerRun.sh --version 0.99.2 --prefix minimal --flow-config "/home/ubuntu/src/james/nifi-minifi-cpp/flows/bi_s2s_config.yml"
+Running MiNiFi C++:
+  Image:    apacheminificpp:minimal-0.99.2
+  Name:     minifi-cpp-minimal-0.99.2
+  Network:  fleet-net
+  Tag from build params: prefix='minimal' distro='' version='0.99.2' build=''
+  Volumes:
+    flow config (ro)     -> /home/ubuntu/src/james/nifi-minifi-cpp/flows/bi_s2s_config.yml
+    logs                -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/logs
+    flowfile_repository -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/flowfile_repository
+    content_repository  -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/content_repository
+    provenance_repo     -> /home/ubuntu/src/james/nifi-minifi-cpp/minifi-data/provenance_repository
+  Ports:    none (MiNiFi has no UI by default)
+c9f1da973208f8cab12f4edb17dec9917cf7a128052633ee723a3e0acceb2977
+MiNiFi C++ started. Config directory mounted at: /home/ubuntu/src/james/nifi-minifi-cpp/conf
+Hint: Set Remote Processing Group target to nifi-2.6.0:10000 for RAW S2S in config.yml
+
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi-minifi-cpp/docker$ docker logs minifi-cpp-minimal-0.99.2
+[2026-01-25 17:50:30.501] [main] [info] Found MINIFI_HOME=/opt/minifi/nifi-minifi-cpp-0.99.2 in environment
+[2026-01-25 17:50:30.502] [main] [info] MiNiFi Locations=
+Working dir:             /opt/minifi/nifi-minifi-cpp-0.99.2
+Lock path:               /opt/minifi/nifi-minifi-cpp-0.99.2/LOCK
+Log properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties
+UID properties path:     /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties
+Properties path:         /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties
+Logs dir:                /opt/minifi/nifi-minifi-cpp-0.99.2/logs
+Fips binary path:        /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+Fips conf path:          /opt/minifi/nifi-minifi-cpp-0.99.2/fips
+[2026-01-25 17:50:30.503] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for Logger properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-log.properties)
+[2026-01-25 17:50:30.507] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for UID properties from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi-uid.properties)
+[2026-01-25 17:50:30.508] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 17:50:30.508] [main] [info] No encryption key found, will not decrypt sensitive properties in the configuration
+[2026-01-25 17:50:30.508] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for MiNiFi configuration from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/minifi.properties)
+[2026-01-25 17:50:30.509] [main] [info] FIPS mode is disabled. FIPS configs and modules will NOT be loaded.
+[2026-01-25 17:50:30.607] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 17:50:30.607] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.flowfile.repository.encryption.key'
+[2026-01-25 17:50:30.607] [org::apache::nifi::minifi::core::repository::FlowFileRepository] [info] Using plaintext FlowFileRepository
+[2026-01-25 17:50:30.607] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-25 17:50:30.608] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository', using as is
+[2026-01-25 17:50:30.608] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/flowfile_repository'
+[2026-01-25 17:50:30.657] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 17:50:30.657] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] No encryption key found for 'nifi.database.content.repository.encryption.key'
+[2026-01-25 17:50:30.657] [org::apache::nifi::minifi::core::repository::DatabaseContentRepository] [info] Using plaintext DatabaseContentRepository
+[2026-01-25 17:50:30.657] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Acquiring database handle '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-25 17:50:30.657] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Simple directory detected '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository', using as is
+[2026-01-25 17:50:30.657] [org::apache::nifi::minifi::internal::RocksDatabase] [info] Opening rocksdb database '/opt/minifi/nifi-minifi-cpp-0.99.2/content_repository'
+[2026-01-25 17:50:30.699] [main] [info] setting default dir to /opt/minifi/nifi-minifi-cpp-0.99.2/content_repository
+[2026-01-25 17:50:30.699] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 17:50:30.700] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 17:50:30.700] [org::apache::nifi::minifi::utils::crypto::EncryptionManager] [info] Generating encryption key for 'nifi.bootstrap.sensitive.properties.key'
+[2026-01-25 17:50:30.700] [org::apache::nifi::minifi::Properties] [info] Using configuration file to load configuration for  from /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf (located at /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf)
+[2026-01-25 17:50:30.701] [org::apache::nifi::minifi::Properties] [info] Persisted /opt/minifi/nifi-minifi-cpp-0.99.2/conf/bootstrap.conf
+[2026-01-25 17:50:30.702] [main] [info] Loading FlowController
+[2026-01-25 17:50:30.702] [org::apache::nifi::minifi::FlowController] [info] Instantiating new flow
+[2026-01-25 17:50:30.709] [org::apache::nifi::minifi::core::flow::AdaptiveConfiguration] [error] Error while processing configuration file: The field 'id' is required for the port named 'FromMiNiFiAgent1' in the Flow Config. If this port is an input port for a NiFi Remote Process Group, the port id should match the corresponding id specified in the NiFi configuration. This is a UUID of the format XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX.
+[2026-01-25 17:50:30.709] [main] [error] Failed to load configuration due to exception: The field 'id' is required for the port named 'FromMiNiFiAgent1' in the Flow Config. If this port is an input port for a NiFi Remote Process Group, the port id should match the corresponding id specified in the NiFi configuration. This is a UUID of the format XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX.
+[2026-01-25 17:50:30.720] [main] [info] Runtime was 218.07ms

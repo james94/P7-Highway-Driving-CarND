@@ -1,0 +1,7 @@
+# Encountered Max Jerk Exceeded Error while testing Unity3D Highway Path Planner
+
+ubuntu@DESKTOP-B7FMDT9:/mnt/c/src/james/P7-Highway-Driving-CarND$ ./run.sh
+Listening to port 4567
+Connected!!!
+path_planning: /mnt/c/src/james/P7-Highway-Driving-CarND/src/spline.h:294: void {anonymous}::tk::spline::set_points(const std::vector<double>&, const std::vector<double>&, bool): Assertion `m_x[i]<m_x[i+1]' failed.
+./run.sh: line 9: 59952 Aborted                 (core dumped) ./path_planning

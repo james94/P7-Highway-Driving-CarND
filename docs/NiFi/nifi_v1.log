@@ -1,0 +1,22 @@
+ubuntu@DESKTOP-B7FMDT9:~/src/james/nifi/nifi-docker/dockerhub$ ./DockerRun.sh
+Running NiFi:
+  Image:    apache/nifi:2.6.0
+  Name:     nifi-2.6.0
+  Network:  fleet-net
+  Volumes:
+    logs                -> /home/ubuntu/src/james/nifi/nifi-docker/data/logs
+    database_repository -> /home/ubuntu/src/james/nifi/nifi-docker/data/database_repository
+    flowfile_repository -> /home/ubuntu/src/james/nifi/nifi-docker/data/flowfile_repository
+    content_repository  -> /home/ubuntu/src/james/nifi/nifi-docker/data/content_repository
+    provenance_repo     -> /home/ubuntu/src/james/nifi/nifi-docker/data/provenance_repository
+    state               -> /home/ubuntu/src/james/nifi/nifi-docker/data/state
+    python_extensions   -> /home/ubuntu/src/james/nifi/nifi-extension-bundles/nifi-py4j-extension-bundle/nifi-python-test-extensions/src/main/resources/extensions
+    nar_extensions      -> /home/ubuntu/src/james/nifi/nifi-docker/data/nar_extensions
+  Ports:
+    HTTP UI: 8080
+    S2S RAW: 10000  | Debug: 8000
+3da1e9d32d6eac8460d581e9e1e0868554854f8ce9fec12d00acff4d13d0b7da
+NiFi UI:  http://localhost:8080/nifi
+Site-to-Site RAW: 10000
+
+
